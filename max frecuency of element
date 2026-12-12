@@ -1,0 +1,29 @@
+thid is the cpp code for the problem set of to find the maximum frecuency element in the array
+#include <map>
+class Solution {
+public:
+    int mostFrequentElement(vector<int>& nums) {
+        if (nums.empty()) return -1;
+
+        
+        std::map<int, int> cnt;
+
+        for (int i : nums) {
+            if (cnt.count(i)) {
+                cnt[i]++;
+            } else {
+               
+                cnt[i] = 1;
+            }
+        }
+
+        int max = 0, ans = nums[0];
+        for (const auto& p : cnt) {  
+            if (max < p.second) {
+                max = p.second;      
+                ans = p.first;
+            }
+        }
+        return ans;
+    }
+};   
